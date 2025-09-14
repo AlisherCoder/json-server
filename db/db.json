@@ -1,0 +1,16 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Olma",
+      "price": 10,
+      "img": "https://static.libertyprim.com/files/familles/pomme-large.jpg?1569271834"
+    },
+    {
+      "id": 2,
+      "name": "Uzum",
+      "price": 10,
+      "img": "https://static.zarnews.uz/crop/a/0/720__80_a01e940a38d2a2bad8e90ebb33920835.jpg?img=self&v=1589008584"
+    }
+  ]
+}

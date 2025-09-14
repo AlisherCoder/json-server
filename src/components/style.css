@@ -1,0 +1,60 @@
+/* Konteyner uchun stil */
+.container {
+  display: flex; /* Flexbox ni yoqish */
+  flex-wrap: wrap; /* Elementlarning keyingi qatorga o'tishini ta'minlash */
+  gap: 20px; /* Kartochkalar orasidagi bo'shliq (xohlagancha o'zgartiring) */
+  justify-content: flex-start; /* Elementlarni boshidan joylashtirish (agar oxirida bo'sh joy qolsa) */
+  /* Agar konteyner o'rtada bo'lishini istasangiz, "center" qiling: */
+  /* justify-content: center; */
+
+  /* Konteynerning kengligini belgilash (agar kerak bo'lsa) */
+  max-width: 1200px; /* Misol uchun, kontent kengligi */
+  margin: 0 auto; /* Konteynerni markazga joylash (agar max-width belgilangan bo'lsa) */
+  padding: 10px; /* Konteyner ichida biroz bo'shliq */
+}
+
+/* Har bir user kartochkasi uchun stil */
+.card {
+  /* Har bir kartochkaning kengligini hisoblash */
+  /* 4 ta element + 3 ta gap (20px * 3 = 60px) */
+  /* (100% - 60px) / 4 */
+  flex: 0 0 calc((100% - (3 * 20px)) / 4); /* 4 ta element va ular orasidagi bo'shliqni hisobga olish */
+
+  /* Yoki oddiyroq, lekin ba'zida to'g'ri bo'lmaydigan usul: */
+  /* width: calc(25% - 15px); */ /* 100% / 4 = 25%, 15px bu gap ning 3/4 qismi */
+
+  background-color: #f0f0f0; /* Kartochka foni */
+  border: 1px solid #ddd; /* Chegarasi */
+  border-radius: 8px; /* Yumaloq burchaklar */
+  padding: 15px; /* Ichki bo'shliq */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Soya effekti */
+  text-align: center; /* Kontentni markazga joylash */
+
+  /* Moslashuvchanlik uchun minimal kenglik (kerak bo'lsa) */
+  min-width: 200px; /* Juda kichik ekranlarda ham minimal kenglikni ushlab turish */
+}
+
+.image-class {
+  flex: 1;
+}
+
+@media (max-width: 1024px) {
+  .user-card {
+    /* planshetlar uchun 3 tadan */
+    flex: 0 0 calc((100% - (2 * 20px)) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .user-card {
+    /* Kichikroq planshetlar va katta telefonlar uchun 2 tadan */
+    flex: 0 0 calc((100% - (1 * 20px)) / 2);
+  }
+}
+
+@media (max-width: 480px) {
+  .user-card {
+    /* Kichik telefonlar uchun 1 tadan (to'liq kenglik) */
+    flex: 0 0 100%;
+  }
+}
